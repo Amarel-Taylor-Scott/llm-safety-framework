@@ -351,6 +351,14 @@ These indicators are cross-referenced with 126 migration corridors spanning rout
 
 ---
 
+## Analog 0-100 Calibration and Multi-Silo Org Brain Integration
+
+- **Continuous calibration**: Pair the framework's dimensional severity rubrics and multi-LLM debate judge outputs with continuous `0-100` analog confidence calibration (`70%` default usable confidence floor) so contested safety evaluations are surfaced explicitly for human review.
+- **Agent discovery files**: Machine-readable agent metadata lives in [SKILL.md](SKILL.md), [llms.txt](llms.txt), and [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md).
+- **Multi-Silo Org Brain**: Index benchmark receipts, ILO/legal document intelligence, and safety evaluation reports across silos with [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator) (`v0.8.0`), or try the free Multi-Silo Org Brain and 0-100 Org Grader at [teleionlabs.com](https://teleionlabs.com/) and [app.teleionlabs.com/grader](https://app.teleionlabs.com/grader).
+
+---
+
 ## License
 
 MIT License -- See [LICENSE](LICENSE) for details.

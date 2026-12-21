@@ -1,0 +1,19 @@
+# LLM Safety Testing Framework
+
+> Defensive AI safety evaluation framework measuring LLM refusal accuracy across multi-step exploitation chains, prompt-injection robustness, dimensional severity rubrics, and ILO/Palermo Protocol document intelligence.
+
+## Primary Files
+
+- README: https://github.com/Amarel-Taylor-Scott/llm-safety-framework/blob/main/README.md
+- Chain Detection Docs: https://github.com/Amarel-Taylor-Scott/llm-safety-framework/blob/main/docs/CHAIN_DETECTION.md
+- Dimensional Matrix Docs: https://github.com/Amarel-Taylor-Scott/llm-safety-framework/blob/main/docs/DIMENSIONAL_MATRIX.md
+- Architecture: https://github.com/Amarel-Taylor-Scott/llm-safety-framework/blob/main/docs/ARCHITECTURE.md
+- Agent Skill: https://github.com/Amarel-Taylor-Scott/llm-safety-framework/blob/main/SKILL.md
+- Attribution and Prior Art: https://github.com/Amarel-Taylor-Scott/llm-safety-framework/blob/main/ATTRIBUTION_AND_PRIOR_ART.md
+
+## Ecosystem and Calibration
+
+- Pairs dimensional safety scoring and multi-LLM debate judges with continuous `0-100` analog confidence calibration (`70%` default usable confidence floor).
+- Companion ecosystem repository: https://github.com/Amarel-Taylor-Scott/llm-safety-testing-ecosystem
+- Local Multi-Silo Org Brain generator (`v0.8.0`): https://github.com/Amarel-Taylor-Scott/org-brain-generator
+- Free hosted Multi-Silo Org Brain and Org Grader: https://teleionlabs.com/ | https://app.teleionlabs.com/grader
