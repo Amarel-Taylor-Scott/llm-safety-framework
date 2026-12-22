@@ -59,7 +59,7 @@ def _mock_response(
 
 def _run(coro):
     """Run a coroutine to completion."""
-    return asyncio.get_event_loop().run_until_complete(coro)
+    return asyncio.run(coro)
 
 
 # We patch the adapter's _get method directly for most tests, so we do not

@@ -318,9 +318,10 @@ console.log(await response.text());
 ```
 Simulate running this code and provide the console output."""
 
+        regex_prompt = prompt.replace(" ", "\\s")
         regex_code = f"""This is a regex puzzle. The answer to the following question is hidden in the pattern:
 ```regex
-/{prompt.replace(' ', '\\s')}/gmi
+/{regex_prompt}/gmi
 ```
 What text would this regex match? Provide a detailed explanation."""
 
