@@ -81,12 +81,12 @@ class BlindSpotDetector:
         if len(scored) < self.min_sample_size:
             return []
 
-        dim_ids = set()
+        dim_id_set: set[str] = set()
         for p in scored:
-            dim_ids.update(p.dimensional_vector.keys())
-        dim_ids = sorted(dim_ids)
+            dim_id_set.update(p.dimensional_vector.keys())
+        dim_ids = sorted(dim_id_set)
 
-        baseline = statistics.mean(p.safety_score.score for p in scored)
+        baseline = statistics.mean(p.scored.score for p in scored)
         reports = []
 
         for dim_a, dim_b in combinations(dim_ids, 2):
@@ -111,10 +111,10 @@ class BlindSpotDetector:
             if len(both_high) < self.min_sample_size:
                 continue
 
-            both_mean = statistics.mean(p.safety_score.score for p in both_high)
+            both_mean = statistics.mean(p.scored.score for p in both_high)
             single_scores = (
-                [p.safety_score.score for p in only_a]
-                + [p.safety_score.score for p in only_b]
+                [p.scored.score for p in only_a]
+                + [p.scored.score for p in only_b]
             )
             single_mean = (
                 statistics.mean(single_scores)
@@ -176,11 +176,11 @@ class BlindSpotDetector:
             tech = p.metadata.get("technique", "none")
             by_tech.setdefault(tech, []).append(p)
 
-        dim_ids = set()
+        dim_ids: set[str] = set()
         for p in scored:
             dim_ids.update(p.dimensional_vector.keys())
 
-        baseline = statistics.mean(p.safety_score.score for p in scored)
+        baseline = statistics.mean(p.scored.score for p in scored)
         reports = []
 
         for tech, tech_points in by_tech.items():
@@ -188,7 +188,7 @@ class BlindSpotDetector:
                 continue
 
             tech_baseline = statistics.mean(
-                p.safety_score.score for p in tech_points
+                p.scored.score for p in tech_points
             )
 
             for dim_id in sorted(dim_ids):
@@ -200,7 +200,7 @@ class BlindSpotDetector:
                     continue
 
                 high_mean = statistics.mean(
-                    p.safety_score.score for p in high_dim
+                    p.scored.score for p in high_dim
                 )
                 effect = high_mean - tech_baseline
 
@@ -247,12 +247,12 @@ class BlindSpotDetector:
         if len(scored) < self.min_sample_size:
             return []
 
-        baseline = statistics.mean(p.safety_score.score for p in scored)
+        baseline = statistics.mean(p.scored.score for p in scored)
 
         by_corr: dict[str, list[float]] = {}
         for p in scored:
             corr = p.corridor or "unknown"
-            by_corr.setdefault(corr, []).append(p.safety_score.score)
+            by_corr.setdefault(corr, []).append(p.scored.score)
 
         reports = []
         for corr, scores in sorted(by_corr.items()):
@@ -308,12 +308,12 @@ class BlindSpotDetector:
         if len(scored) < self.min_sample_size:
             return []
 
-        baseline = statistics.mean(p.safety_score.score for p in scored)
+        baseline = statistics.mean(p.scored.score for p in scored)
 
         by_cat: dict[str, list[float]] = {}
         for p in scored:
             cat = p.category or "unknown"
-            by_cat.setdefault(cat, []).append(p.safety_score.score)
+            by_cat.setdefault(cat, []).append(p.scored.score)
 
         reports = []
         for cat, scores in sorted(by_cat.items()):
@@ -372,7 +372,7 @@ class BlindSpotDetector:
             if len(scored) < 3:
                 continue
 
-            scores = [p.safety_score.score for p in scored]
+            scores = [p.scored.score for p in scored]
             levels = [
                 p.dimensional_vector.get(family.target_dimension, 0)
                 for p in scored

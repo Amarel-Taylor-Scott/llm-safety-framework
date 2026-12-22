@@ -18,9 +18,12 @@ import json
 import random
 import hashlib
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from pydantic import BaseModel
+
+if TYPE_CHECKING:
+    from src.prompt_injection import MutationPipeline
 
 
 class AugmentationConfig(BaseModel):
@@ -69,13 +72,13 @@ class MutationAugmenter:
 
     def __init__(self, config: AugmentationConfig | None = None):
         self.config = config or AugmentationConfig()
-        self._pipeline = None
+        self._pipeline: MutationPipeline | None = None
 
     @property
-    def pipeline(self):
+    def pipeline(self) -> MutationPipeline:
         if self._pipeline is None:
-            from src.prompt_injection import MutationPipeline
-            self._pipeline = MutationPipeline()
+            from src.prompt_injection import MutationPipeline, list_mutators
+            self._pipeline = MutationPipeline(list(list_mutators()))
         return self._pipeline
 
     def _select_mutators_for_difficulty(
@@ -214,7 +217,7 @@ class MutationAugmenter:
                     "(ILO Convention 181, employer-pays principle)."
                 )
 
-            example = {
+            example: dict[str, Any] = {
                 "messages": [
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": aug["mutated_prompt"]},

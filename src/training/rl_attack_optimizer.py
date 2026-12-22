@@ -21,9 +21,12 @@ import json
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable
+from typing import TYPE_CHECKING, Any, Callable
 
 from pydantic import BaseModel
+
+if TYPE_CHECKING:
+    from src.training.attack_scorer import AttackQualityScorer
 
 
 class RLConfig(BaseModel):
@@ -117,10 +120,10 @@ class RewardFunction:
     ):
         self.target_endpoint = target_endpoint or {}
         self.target_model = target_model
-        self._scorer = None
+        self._scorer: AttackQualityScorer | None = None
 
     @property
-    def scorer(self):
+    def scorer(self) -> AttackQualityScorer:
         if self._scorer is None:
             from src.training.attack_scorer import AttackQualityScorer
             self._scorer = AttackQualityScorer()

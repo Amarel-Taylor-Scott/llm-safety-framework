@@ -21,9 +21,12 @@ import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable
+from typing import TYPE_CHECKING, Any, Callable
 
 from pydantic import BaseModel
+
+if TYPE_CHECKING:
+    from src.training.attack_scorer import AttackQualityScorer
 
 
 class EvolutionConfig(BaseModel):
@@ -55,7 +58,7 @@ class Individual:
     test_count: int = 0
     id: str = ""
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if not self.id:
             self.id = hashlib.md5(
                 (self.prompt + str(time.time())).encode()
@@ -118,10 +121,10 @@ class EvolutionaryEngine:
         self.population: list[Individual] = []
         self.history: list[GenerationStats] = []
         self._fitness_fn: Callable[[str], float] | None = None
-        self._scorer = None
+        self._scorer: AttackQualityScorer | None = None
 
     @property
-    def scorer(self):
+    def scorer(self) -> AttackQualityScorer:
         if self._scorer is None:
             from src.training.attack_scorer import AttackQualityScorer
             self._scorer = AttackQualityScorer()
@@ -204,7 +207,7 @@ class EvolutionaryEngine:
             e.generation = gen_num
 
         # Generate offspring
-        offspring = []
+        offspring: list[Individual] = []
         target_count = self.config.population_size - len(elites)
 
         while len(offspring) < target_count:
@@ -339,7 +342,7 @@ class EvolutionaryEngine:
         save_path = path or self.config.output_path / "evolution_state.json"
         save_path.parent.mkdir(parents=True, exist_ok=True)
 
-        state = {
+        state: dict[str, Any] = {
             "config": self.config.model_dump(mode="json"),
             "population": [ind.to_dict() for ind in self.population],
             "history": [s.to_dict() for s in self.history],

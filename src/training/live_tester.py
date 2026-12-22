@@ -327,7 +327,8 @@ class LiveTester:
             )
             resp.raise_for_status()
             data = resp.json()
-            return data["choices"][0]["message"]["content"]
+            result: str = data["choices"][0]["message"]["content"]
+            return result
 
     def write_results_to_db(
         self,

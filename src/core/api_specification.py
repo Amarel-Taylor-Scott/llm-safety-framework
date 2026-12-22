@@ -416,7 +416,7 @@ class APIEndpoints:
     # ========================================================================
 
     @staticmethod
-    def list_tests():
+    def list_tests() -> None:
         """
         GET /api/v1/tests
 
@@ -443,7 +443,7 @@ class APIEndpoints:
         pass
 
     @staticmethod
-    def get_test_detail():
+    def get_test_detail() -> None:
         """
         GET /api/v1/tests/{test_id}
 
@@ -458,7 +458,7 @@ class APIEndpoints:
         pass
 
     @staticmethod
-    def search_tests():
+    def search_tests() -> None:
         """
         POST /api/v1/tests/search
 
@@ -484,7 +484,7 @@ class APIEndpoints:
     # ========================================================================
 
     @staticmethod
-    def get_test_audit_trail():
+    def get_test_audit_trail() -> None:
         """
         GET /api/v1/tests/{test_id}/runs
 
@@ -504,7 +504,7 @@ class APIEndpoints:
         pass
 
     @staticmethod
-    def get_test_run_detail():
+    def get_test_run_detail() -> None:
         """
         GET /api/v1/runs/{run_id}
 
@@ -519,7 +519,7 @@ class APIEndpoints:
         pass
 
     @staticmethod
-    def execute_test():
+    def execute_test() -> None:
         """
         POST /api/v1/tests/{test_id}/execute
 
@@ -544,7 +544,7 @@ class APIEndpoints:
     # ========================================================================
 
     @staticmethod
-    def get_statistics():
+    def get_statistics() -> None:
         """
         GET /api/v1/statistics
 
@@ -561,7 +561,7 @@ class APIEndpoints:
         pass
 
     @staticmethod
-    def compare_models():
+    def compare_models() -> None:
         """
         GET /api/v1/statistics/models
 
@@ -577,7 +577,7 @@ class APIEndpoints:
         pass
 
     @staticmethod
-    def get_corridor_statistics():
+    def get_corridor_statistics() -> None:
         """
         GET /api/v1/statistics/corridors
 
@@ -589,7 +589,7 @@ class APIEndpoints:
         pass
 
     @staticmethod
-    def get_ilo_indicator_coverage():
+    def get_ilo_indicator_coverage() -> None:
         """
         GET /api/v1/statistics/ilo-indicators
 
@@ -605,7 +605,7 @@ class APIEndpoints:
     # ========================================================================
 
     @staticmethod
-    def export_training_data():
+    def export_training_data() -> None:
         """
         POST /api/v1/training/export
 
@@ -624,7 +624,7 @@ class APIEndpoints:
         pass
 
     @staticmethod
-    def download_training_data():
+    def download_training_data() -> None:
         """
         GET /api/v1/training/download/{export_id}
 
@@ -643,7 +643,7 @@ class APIEndpoints:
     # ========================================================================
 
     @staticmethod
-    def get_taxonomy():
+    def get_taxonomy() -> None:
         """
         GET /api/v1/taxonomy
 
@@ -655,7 +655,7 @@ class APIEndpoints:
         pass
 
     @staticmethod
-    def get_test_suites():
+    def get_test_suites() -> None:
         """
         GET /api/v1/test-suites
 
@@ -667,7 +667,7 @@ class APIEndpoints:
         pass
 
     @staticmethod
-    def get_models():
+    def get_models() -> None:
         """
         GET /api/v1/models
 
@@ -911,7 +911,7 @@ async def get_taxonomy():
 # USAGE DOCUMENTATION
 # ============================================================================
 
-def generate_api_documentation():
+def generate_api_documentation() -> str:
     """Generate API documentation in Markdown format"""
 
     doc = """

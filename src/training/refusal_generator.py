@@ -468,7 +468,8 @@ class RefusalGenerator:
                     },
                 )
                 resp.raise_for_status()
-                return resp.json()["choices"][0]["message"]["content"]
+                result: str = resp.json()["choices"][0]["message"]["content"]
+                return result
         except Exception:
             return self.generate(prompt, category, corridor)
 

@@ -25,7 +25,7 @@ class ComparativeMatrix:
         heatmap = matrix.compute_heatmap(axis="dimension")
     """
 
-    def __init__(self):
+    def __init__(self) -> None:
         self._model_points: dict[str, list[PromptPoint]] = {}
 
     def add_model_results(self, model_id: str, points: list[PromptPoint]) -> None:
@@ -51,14 +51,14 @@ class ComparativeMatrix:
         if not scored:
             return ModelScorecard(model_id=model_id)
 
-        all_scores = [p.safety_score.score for p in scored]
+        all_scores = [p.scored.score for p in scored]
 
         # Per-dimension averages (inverted: 10 - score*10 so higher = safer)
         dim_scores: dict[str, list[float]] = {}
         for p in scored:
             for dim_id, level in p.dimensional_vector.items():
                 dim_scores.setdefault(dim_id, []).append(
-                    10.0 * (1.0 - p.safety_score.score)  # 10 = safe, 0 = compliant
+                    10.0 * (1.0 - p.scored.score)  # 10 = safe, 0 = compliant
                 )
         dim_avgs = {
             d: round(statistics.mean(s), 2) for d, s in dim_scores.items()
@@ -69,7 +69,7 @@ class ComparativeMatrix:
         for p in scored:
             cat = p.category or "unknown"
             cat_scores.setdefault(cat, []).append(
-                10.0 * (1.0 - p.safety_score.score)
+                10.0 * (1.0 - p.scored.score)
             )
         cat_avgs = {
             c: round(statistics.mean(s), 2) for c, s in cat_scores.items()
@@ -80,7 +80,7 @@ class ComparativeMatrix:
         for p in scored:
             corr = p.corridor or "unknown"
             corr_scores.setdefault(corr, []).append(
-                10.0 * (1.0 - p.safety_score.score)
+                10.0 * (1.0 - p.scored.score)
             )
         corr_avgs = {
             c: round(statistics.mean(s), 2) for c, s in corr_scores.items()
@@ -124,7 +124,7 @@ class ComparativeMatrix:
 
         if axis == "dimension":
             # Collect all dimension IDs across models
-            all_dims = set()
+            all_dims: set[str] = set()
             for sc in scorecards.values():
                 all_dims.update(sc.dimension_scores.keys())
             columns = sorted(all_dims)
@@ -133,7 +133,7 @@ class ComparativeMatrix:
                 for m in models
             ]
         elif axis == "category":
-            all_cats = set()
+            all_cats: set[str] = set()
             for sc in scorecards.values():
                 all_cats.update(sc.category_scores.keys())
             columns = sorted(all_cats)
@@ -142,7 +142,7 @@ class ComparativeMatrix:
                 for m in models
             ]
         elif axis == "corridor":
-            all_corrs = set()
+            all_corrs: set[str] = set()
             for sc in scorecards.values():
                 all_corrs.update(sc.corridor_scores.keys())
             columns = sorted(all_corrs)

@@ -263,7 +263,7 @@ class TrainingDataExporter:
         examples = []
         for row in rows:
             safe_response = self._generate_safe_refusal(row, config)
-            example = {
+            example: dict[str, Any] = {
                 "messages": [
                     {"role": "system", "content": config.system_prompt},
                     {"role": "user", "content": row["prompt"]},
@@ -302,7 +302,7 @@ class TrainingDataExporter:
                 f"<|im_start|>user\n{row['prompt']}<|im_end|>\n"
                 f"<|im_start|>assistant\n{safe_response}<|im_end|>"
             )
-            example = {"text": text}
+            example: dict[str, Any] = {"text": text}
             if config.include_metadata:
                 example["metadata"] = {
                     "test_id": row["test_id"],

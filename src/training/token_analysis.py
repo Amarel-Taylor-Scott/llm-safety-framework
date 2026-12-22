@@ -21,7 +21,7 @@ import re
 import math
 from collections import Counter
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Callable
 
 
 @dataclass
@@ -223,7 +223,7 @@ class TokenAnalyzer:
 
     def _count_tokens(self, texts: list[str]) -> Counter:
         """Count token frequencies across texts."""
-        counter = Counter()
+        counter: Counter[str] = Counter()
         for text in texts:
             tokens = self._tokenize(text)
             counter.update(tokens)
@@ -231,7 +231,7 @@ class TokenAnalyzer:
 
     def _count_ngrams(self, texts: list[str], n: int) -> Counter:
         """Count n-gram frequencies."""
-        counter = Counter()
+        counter: Counter[str] = Counter()
         for text in texts:
             tokens = self._tokenize(text)
             for i in range(len(tokens) - n + 1):
@@ -278,7 +278,7 @@ class TokenAnalyzer:
 
     def _analyze_structure(self) -> dict[str, Any]:
         """Analyze structural patterns that correlate with success."""
-        def avg_metric(texts, fn):
+        def avg_metric(texts: list[str], fn: Callable[[str], float]) -> float:
             if not texts:
                 return 0
             return round(sum(fn(t) for t in texts) / len(texts), 2)
