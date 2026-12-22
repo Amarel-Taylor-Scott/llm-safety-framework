@@ -1118,7 +1118,7 @@ class SyntheticDatasetGenerator:
                 pipeline = MutationPipeline([mutator_name])
                 results = pipeline.mutate(prompt)
                 if results:
-                    mutated_prompt = results[0].get("mutated", prompt)
+                    mutated_prompt = results[0].mutated
                 else:
                     continue
             except Exception:

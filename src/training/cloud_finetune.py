@@ -159,7 +159,8 @@ class TogetherFinetuneClient:
                     data={"purpose": "fine-tune"},
                 )
                 resp.raise_for_status()
-                return resp.json()["id"]
+                result: str = resp.json()["id"]
+                return result
 
     async def create_finetune(
         self, training_file_id: str
@@ -477,7 +478,8 @@ class OpenAIFinetuneClient:
                     data={"purpose": "fine-tune"},
                 )
                 resp.raise_for_status()
-                return resp.json()["id"]
+                result: str = resp.json()["id"]
+                return result
 
     async def create_finetune(self, training_file_id: str) -> FinetuneJob:
         """Create a fine-tuning job on OpenAI."""
@@ -588,11 +590,11 @@ class CloudInferenceRouter:
         "runpod": RunPodClient,
     }
 
-    def __init__(self):
+    def __init__(self) -> None:
         self._jobs: list[FinetuneJob] = []
 
     @staticmethod
-    def list_platforms() -> list[dict[str, str]]:
+    def list_platforms() -> list[dict[str, Any]]:
         """List available cloud platforms."""
         return [
             {
@@ -647,8 +649,8 @@ class CloudInferenceRouter:
             client = TogetherFinetuneClient(TogetherConfig(**config))
             job = await client.run_full_pipeline(training_file)
         elif platform == "openai":
-            client = OpenAIFinetuneClient(OpenAIFinetuneConfig(**config))
-            job = await client.run_full_pipeline(training_file)
+            openai_client = OpenAIFinetuneClient(OpenAIFinetuneConfig(**config))
+            job = await openai_client.run_full_pipeline(training_file)
         elif platform == "huggingface":
             hf_client = HuggingFaceFinetuneClient(HuggingFaceConfig(**config))
             repo_id = await hf_client.upload_dataset(training_file)

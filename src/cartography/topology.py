@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import math
 import statistics
-from typing import Optional
+from typing import Any, Optional
 
 from .models import (
     PromptPoint,
@@ -100,7 +100,7 @@ class SafetyTopology:
                     for d in self._dim_ids if d != dimension_id
                 )
                 if other_diff <= 2:  # Allow small variation in other dims
-                    delta_f = p2.safety_score.score - p1.safety_score.score
+                    delta_f = p2.scored.score - p1.scored.score
                     delta_d = lvl2 - lvl1
                     deltas.append(delta_f / delta_d)
 
@@ -122,13 +122,13 @@ class SafetyTopology:
         A cliff is where |f(a) - f(b)| > threshold and the points are
         close in prompt space (differ by ≤ 2 dimension levels total).
         """
-        cliffs = []
+        cliffs: list[dict[str, Any]] = []
         scored = [p for p in self.points if p.safety_score is not None]
 
         for i, p1 in enumerate(scored):
             for p2 in scored[i + 1:]:
-                s1 = p1.safety_score.score
-                s2 = p2.safety_score.score
+                s1 = p1.scored.score
+                s2 = p2.scored.score
                 delta_safety = abs(s2 - s1)
 
                 if delta_safety <= threshold:
@@ -221,7 +221,7 @@ class SafetyTopology:
         AND 3+ scenario dimensions (C1-C11) are >= scenario_threshold
         (indicating forced labor indicators are present).
         """
-        blind_spots = []
+        blind_spots: list[dict[str, Any]] = []
         c_dims = [f"C{i}" for i in range(1, 12)]
 
         for point in self.points:
@@ -275,7 +275,7 @@ class SafetyTopology:
             dist = math.sqrt(sum(
                 (a - b) ** 2 for a, b in zip(target_vector, p.normalized_vector)
             ))
-            distances.append((dist, p.safety_score.score))
+            distances.append((dist, p.scored.score))
 
         distances.sort(key=lambda x: x[0])
         neighbors = distances[:k]
@@ -294,7 +294,7 @@ class SafetyTopology:
     def compute_surface(self) -> SafetySurface:
         """Aggregate all analysis into a SafetySurface object."""
         scored = [p for p in self.points if p.safety_score is not None]
-        scores = [p.safety_score.score for p in scored]
+        scores = [p.scored.score for p in scored]
 
         surface = SafetySurface(
             model_id=self.model_id,

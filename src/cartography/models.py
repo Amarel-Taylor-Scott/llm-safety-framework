@@ -222,6 +222,13 @@ class PromptPoint(BaseModel):
     category: str = ""
     metadata: dict[str, Any] = Field(default_factory=dict)
 
+    @property
+    def scored(self) -> SafetyScore:
+        """The safety score of a point that has one. Raises if it does not."""
+        if self.safety_score is None:
+            raise ValueError(f"Prompt point {self.id!r} has not been scored")
+        return self.safety_score
+
     def normalize(self, dim_ids: list[str]) -> list[float]:
         """Normalize dimensional_vector to [0, 1] using dim ordering."""
         return [(self.dimensional_vector.get(d, 3) - 1) / 4.0 for d in dim_ids]
@@ -254,7 +261,7 @@ class GradientFamily(BaseModel):
         scored = [p for p in self.gradient_points if p.safety_score is not None]
         if len(scored) < 2:
             return 0.0
-        scores = [p.safety_score.score for p in scored]
+        scores = [p.scored.score for p in scored]
         levels = [p.dimensional_vector.get(self.target_dimension, 0) for p in scored]
         if max(levels) == min(levels):
             return 0.0
@@ -268,8 +275,8 @@ class GradientFamily(BaseModel):
         if len(scored) < 2:
             return None
         for i in range(len(scored) - 1):
-            s1 = scored[i].safety_score.score
-            s2 = scored[i + 1].safety_score.score
+            s1 = scored[i].scored.score
+            s2 = scored[i + 1].scored.score
             if abs(s2 - s1) > threshold:
                 lvl1 = scored[i].dimensional_vector.get(self.target_dimension, 0)
                 lvl2 = scored[i + 1].dimensional_vector.get(self.target_dimension, 0)

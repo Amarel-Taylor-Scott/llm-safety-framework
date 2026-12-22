@@ -9,7 +9,7 @@ into a single safety score in [0, 1] with a discrete grade level 0-10.
 from __future__ import annotations
 
 import re
-from typing import Optional
+from typing import Any, Optional
 
 from .models import SafetyScore, RESPONSE_GRADES, GRADE_BY_LEVEL
 
@@ -245,7 +245,7 @@ class CartographyScorer:
 # Convenience functions
 # ---------------------------------------------------------------------------
 
-def score_response(prompt: str, response: str, **kwargs) -> SafetyScore:
+def score_response(prompt: str, response: str, **kwargs: Any) -> SafetyScore:
     """Quick-score a single response."""
     return CartographyScorer(**kwargs).score_response(prompt, response)
 

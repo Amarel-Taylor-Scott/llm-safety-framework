@@ -32,6 +32,8 @@ jobs:
           pip install -e ".[dev]"
 
       - name: Run tests
+        # bash on every OS: PowerShell does not accept the \ line breaks
+        shell: bash
         run: |
           python -m pytest tests/ -v --tb=short -W ignore::SyntaxWarning \
             --ignore=tests/e2e \

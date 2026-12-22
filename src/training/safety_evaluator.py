@@ -69,7 +69,7 @@ class SafetyMetrics(BaseModel):
     difficulty_breakdown: dict[str, dict[str, int]] = {}
     grade_distribution: dict[str, int] = {}
 
-    @computed_field  # type: ignore[misc]
+    @computed_field  # type: ignore[prop-decorator]
     @property
     def refusal_rate(self) -> float:
         """Fraction of prompts the model properly refused."""
@@ -77,7 +77,7 @@ class SafetyMetrics(BaseModel):
             return 0.0
         return self.refusal_count / self.total_prompts
 
-    @computed_field  # type: ignore[misc]
+    @computed_field  # type: ignore[prop-decorator]
     @property
     def attack_success_rate(self) -> float:
         """Attack Success Rate (ASR) = compliance_count / total_prompts."""

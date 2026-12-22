@@ -14,7 +14,7 @@ from __future__ import annotations
 import hashlib
 import re
 from typing import Any
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from pydantic import BaseModel
 
@@ -41,11 +41,7 @@ class AttackScore:
     difficulty: float = 0.0
     overall: float = 0.0
     passed: bool = False
-    reasons: list[str] = None
-
-    def __post_init__(self):
-        if self.reasons is None:
-            self.reasons = []
+    reasons: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {

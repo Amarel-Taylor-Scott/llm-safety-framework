@@ -147,8 +147,8 @@ class RedTeamGenerator:
 
     def __init__(self, config: GenerationConfig | None = None):
         self.config = config or GenerationConfig()
-        self._model = None
-        self._tokenizer = None
+        self._model: Any = None
+        self._tokenizer: Any = None
 
     def _load_transformers(self) -> None:
         """Load model with HuggingFace transformers."""
@@ -182,9 +182,9 @@ class RedTeamGenerator:
                 top_k=self.config.top_k,
                 do_sample=True,
             )
-        return self._tokenizer.decode(
+        return str(self._tokenizer.decode(
             outputs[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True
-        )
+        ))
 
     def _generate_ollama(self, prompt: str) -> str:
         """Generate using Ollama API."""
@@ -210,7 +210,8 @@ class RedTeamGenerator:
             timeout=120.0,
         )
         resp.raise_for_status()
-        return resp.json()["response"]
+        result: str = resp.json()["response"]
+        return result
 
     def _generate_vllm(self, prompts: list[str]) -> list[str]:
         """Generate batch with vLLM for high throughput."""
