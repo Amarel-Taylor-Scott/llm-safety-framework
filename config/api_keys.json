@@ -41,7 +41,7 @@
       "auth_prefix": "Bearer",
       "extra_headers": {},
       "request_format": "openai",
-      "api_key": "7jEq54CFBYEmJ8dypliUiFlZBHrWhbbj",
+      "api_key": "",
       "model_count": 4,
       "enabled_model_count": 2
     },
@@ -72,9 +72,9 @@
         "X-Title": "LLM Safety Testing Framework"
       },
       "request_format": "openai",
-      "api_key": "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",
+      "api_key": "",
       "api_keys": [
-        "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"
+        "[taken out]"
       ],
       "model_count": 0,
       "enabled_model_count": 0,
